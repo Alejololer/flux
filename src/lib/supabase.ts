@@ -48,7 +48,13 @@ export async function loadUserData(supabase: Client, userId: string) {
   return { profile, logs: (l.data ?? []) as (Log & { notes?: string | null; bbt_time?: string | null })[] };
 }
 
-export const todayIn = (tz: string) => new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
+export function todayIn(tz: string) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
+  } catch {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: DEFAULT_PROFILE.tz }).format(new Date()); // tz is user-writable via the API
+  }
+}
 
 // Push endpoints are user-supplied and the cron POSTs to them: only allow real push services (anti-SSRF).
 const PUSH_HOSTS = ["fcm.googleapis.com", "push.services.mozilla.com", "push.apple.com", "notify.windows.com"];

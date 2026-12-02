@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "remind-morning": {
+      "schedule": "0 6 * * *",
+      "timezone": "America/Guayaquil",
+      "path": "/api/cron/morning",
+      "requestMethod": "GET"
+    },
+    "remind-evening": {
+      "schedule": "0 21 * * *",
+      "timezone": "America/Guayaquil",
+      "path": "/api/cron/evening",
+      "requestMethod": "GET"
+    }
+  }
+}

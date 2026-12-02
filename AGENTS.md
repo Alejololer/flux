@@ -31,7 +31,7 @@ Modos:
 - Supabase: proyecto `cokuzavfwxlnvykpovrm` (us-east-1), migración aplicada. Auth sin confirmación de email, contraseña ≥ 8. **Registro abierto todavía.**
 - Probado end-to-end en local contra la base real. En producción se verificó: redirects, cron (401 sin secreto) y RLS (anónimo no lee ni escribe).
 - **Sin probar:** notificaciones push en un teléfono real (el navegador integrado no registra service workers).
-- Código sin commit inicial.
+- Código en https://github.com/Alejololer/flux (público); cada push a `main` despliega a producción.
 
 ## Próximos pasos
 1. Ella crea su cuenta, instala la PWA y activa notificaciones. Verificar que llegue el push.
@@ -42,7 +42,7 @@ Modos:
 
 ## Comandos
 - `npm run dev` / `npm test` / `npm run lint` / `npx tsc --noEmit`
-- Deploy: `npx vercel@latest deploy --prod` (el CLI global es viejo y no conoce Schedules).
+- Deploy: automático con cada push a `main` (GitHub ↔ Vercel conectados). Manual si hace falta: `npx vercel@latest deploy --prod` (el CLI global es viejo y no conoce Schedules).
 - Secretos en `.env.local` (no se commitea). Las mismas variables están en Vercel (production + preview).
 
 <!-- BEGIN:nextjs-agent-rules -->

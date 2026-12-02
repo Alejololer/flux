@@ -11,7 +11,7 @@ Tracker de ciclo personal que aprende solo de sus datos. Next.js (PWA, Android) 
 ## Setup
 1. `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.
 2. `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET` (las mismas en Vercel).
-3. `npm run dev` → http://localhost:3000. Deploy: `vercel deploy --prod`.
+3. `npm run dev` → http://localhost:3000. Deploy: automático con cada push a `main`.
 4. Recordatorios: Vercel Schedules (`vercel.json`), 06:00 y 21:00 hora de Ecuador.
 
 ## Pendiente
